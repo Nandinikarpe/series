@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>ShadowStream Pro — Movies & Series Universe</title>
+
+<style>
+  /* ================= ROOT & GLOBAL THEME ================= */
+  :root{
+    --bg:#050308;
+    --panel:#0d0a12;
+    --neon-red:#ff2e4a;
+    --neon-pink:#ff7ca8;
+    --neon-blue:#7be8ff;
+    --glass:rgba(255,255,255,0.04);
+    --text:#eae6f2;
+    --muted:#a59cb4;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;font-family:"Poppins",sans-serif;}
+  body{
+    background: radial-gradient(circle at 20% 20%, rgba(255,46,74,0.05), transparent 50%), var(--bg);
+    color:var(--text);
+    overflow-x:hidden;
+  }
+
+  /* =================== HEADER ===================== */
+  .header{
+    text-align:center;
+    padding:40px 10px;
+    position:relative;
+  }
+  .header h1{
+    font-size:50px;
+    letter-spacing:5px;
+    text-transform:uppercase;
+    color:var(--neon-red);
+    text-shadow:0 0 18px var(--neon-red),0 0 30px rgba(255,46,74,0.6);
+    animation:flicker 3s infinite;
+  }
+  @keyframes flicker{
+    0%,100%{opacity:1}
+    45%{opacity:.7}
+    48%{opacity:.3}
+    50%{opacity:1}
+  }
+
+  .subtitle{
+    margin-top:8px;
+    font-size:16px;
+    color:var(--muted);
+    text-shadow:0 0 6px rgba(255,255,255,0.1);
+  }
+
+  /* =================== NAVIGATION BAR ===================== */
+  nav{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    background:var(--panel);
+    padding:12px;
+    border-bottom:1px solid rgba(255,255,255,0.05);
+    box-shadow:0 10px 30px rgba(0,0,0,0.4);
+    position:sticky;
+    top:0;
+    z-index:10;
+  }
+  nav button{
+    background:var(--glass);
+    color:var(--text);
+    padding:8px 14px;
+    border-radius:20px;
+    border:1px solid rgba(255,255,255,0.06);
+    cursor:pointer;
+    font-weight:600;
+    transition:0.3s;
+  }
+  nav button:hover{
+    background:var(--neon-red);
+    color:white;
+    box-shadow:0 0 14px var(--neon-red);
+  }
+
+  /* =================== SEARCH & FILTER BAR ===================== */
+  .controls{
+    display:flex;
+    justify-content:center;
+    gap:14px;
+    margin:20px 0;
+    flex-wrap:wrap;
+  }
+  .search-box input, select{
+    background:var(--glass);
+    padding:10px 15px;
+    border-radius:10px;
+    border:1px solid rgba(255,255,255,0.04);
+    color:var(--text);
+    outline:none;
+    font-size:14px;
+    width:200px;
+  }
+
+  /* =================== MOVIE GRID ===================== */
+  .container{
+    max-width:1200px;
+    margin:auto;
+    padding:20px;
+  }
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(250px,1fr));
+    gap:20px;
+  }
+
+  /* =================== MOVIE CARD ===================== */
+  .card{
+    background:var(--panel);
+    border:1px solid rgba(255,255,255,0.04);
+    border-radius:14px;
+    overflow:hidden;
+    box-shadow:0 10px 25px rgba(0,0,0,0.5);
+    transition:0.3s;
+    position:relative;
+  }
+  .card:hover{
+    transform:translateY(-8px) scale(1.02);
+    box-shadow:0 20px 45px rgba(255,46,74,0.25);
+  }
+
+  .poster{
+    height:320px;
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    align-items:flex-end;
+    padding:12px;
+  }
+
+  .badge{
+    background:rgba(0,0,0,0.5);
+    padding:6px 10px;
+    border-radius:8px;
+    font-size:13px;
+  }
+
+  .meta{
+    padding:15px;
+  }
+  .meta h3{
+    font-size:20px;
+    margin-bottom:6px;
+  }
+  .genre-tag{
+    background:rgba(255,46,74,0.1);
+    color:var(--neon-red);
+    padding:5px 10px;
+    border-radius:20px;
+    font-size:12px;
+    font-weight:600;
+  }
+  .desc{
+    margin:10px 0;
+    color:var(--muted);
+    font-size:14px;
+    min-height:45px;
+  }
+
+  /* =================== CARD FOOTER ===================== */
+  .footer{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:10px;
+  }
+  .pill{
+    background:var(--glass);
+    padding:6px 12px;
+    border-radius:8px;
+    font-size:13px;
+  }
+
+  .btn{
+    background:var(--neon-red);
+    color:white;
+    border:none;
+    padding:8px 12px;
+    border-radius:8px;
+    cursor:pointer;
+    border:1px solid var(--neon-red);
+    transition:.3s;
+  }
+  .btn:hover{
+    background:var(--neon-pink);
+    box-shadow:0 0 15px var(--neon-pink);
+  }
+
+  /* =================== CART / WATCHLIST PANEL ===================== */
+  #cartPanel{
+    position:fixed;
+    right:-400px;
+    top:0;
+    width:350px;
+    height:100vh;
+    background:var(--panel);
+    padding:20px;
+    box-shadow:-5px 0 18px rgba(0,0,0,0.6);
+    transition:0.4s;
+    z-index:20;
+  }
+  #cartPanel.open{
+    right:0;
+  }
+
+  #cartItems{
+    margin-top:20px;
+    max-height:70vh;
+    overflow-y:auto;
+  }
+  .cart-item{
+    background:var(--glass);
+    padding:12px;
+    border-radius:10px;
+    margin-bottom:10px;
+  }
+
+  .empty{
+    color:var(--muted);
+    margin-top:20px;
+    text-align:center;
+  }
+
+</style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<div class="header">
+  <h1>ShadowStream PRO</h1>
+  <p class="subtitle">Experience movies & series with neon aesthetics, lightning effects & interactions</p>
+</div>
+
+<!-- ================= NAVIGATION ================= -->
+<nav>
+  <button onclick="scrollToTop()">Home</button>
+  <button onclick="toggleCart()">My Watchlist</button>
+  <button id="surprise">Surprise Me</button>
+</nav>
+
+<!-- ================= SEARCH / FILTER ================= -->
+<div class="controls">
+  <div class="search-box">
+    <input id="search" placeholder="Search movies..." />
+  </div>
+
+  <select id="genreFilter">
+    <option value="all">All Genres</option>
+  </select>
+</div>
+
+<!-- ================= MAIN MOVIE GRID ================= -->
+<div class="container">
+  <div id="movieGrid" class="grid"></div>
+</div>
+
+<!-- ================= WATCHLIST CART PANEL ================= -->
+<div id="cartPanel">
+  <h2>Your Watchlist</h2>
+  <div id="cartItems"></div>
+</div>
+
+<script>
+
+/* ================= MOVIE DATA ================= */
+const movies=[
+  {
+    id:1,
+    title:"The Echoes of Hawkins",
+    genre:"Sci-Fi",
+    year:2022,
+    rating:"8.1",
+    desc:"A mysterious town, strange signals & kids uncovering secrets.",
+    img:"https://picsum.photos/id/1011/400/600"
+  },
+  {
+    id:2,
+    title:"Midnight Signal",
+    genre:"Thriller",
+    year:2021,
+    rating:"8.7",
+    desc:"A hacker discovers a broadcast that alters reality.",
+    img:"https://picsum.photos/id/1015/400/600"
+  },
+  {
+    id:3,
+    title:"Neon Alley",
+    genre:"Drama",
+    year:2019,
+    rating:"7.9",
+    desc:"Friends reunite in a neon city with unspoken debts.",
+    img:"https://picsum.photos/id/1005/400/600"
+  },
+  {
+    id:4,
+    title:"Static Heart",
+    genre:"Mystery",
+    year:2020,
+    rating:"7.3",
+    desc:"A radio frequency replays memories of the lost.",
+    img:"https://picsum.photos/id/1025/400/600"
+  },
+  {
+    id:5,
+    title:"Night Frequency",
+    genre:"Horror",
+    year:2023,
+    rating:"8.5",
+    desc:"Night broadcasts summon things best left asleep.",
+    img:"https://picsum.photos/id/1001/400/600"
+  },
+  {
+    id:6,
+    title:"Afterglow",
+    genre:"Sci-Fi",
+    year:2018,
+    rating:"7.2",
+    desc:"Astronauts return glowing with mutations in tech.",
+    img:"https://picsum.photos/id/103/400/600"
+  }
+];
+
+/* ================= POPULATE GENRES ================= */
+const genreSelect=document.getElementById("genreFilter");
+const genres=[...new Set(movies.map(m=>m.genre))];
+genres.forEach(g=>{
+  const opt=document.createElement("option");
+  opt.value=g;
+  opt.textContent=g;
+  genreSelect.appendChild(opt);
+});
+
+/* ================= RENDER MOVIE CARDS ================= */
+function renderMovies(list){
+  const grid=document.getElementById("movieGrid");
+  grid.innerHTML="";
+
+  list.forEach(m=>{
+    grid.innerHTML+=`
+      <div class='card'>
+        <div class='poster' style="background-image:url('${m.img}')">
+          <div class='badge'>${m.year} • ${m.rating}</div>
+        </div>
+        <div class='meta'>
+          <h3>${m.title}</h3>
+          <span class='genre-tag'>${m.genre}</span>
+          <p class='desc'>${m.desc}</p>
+          <div class='footer'>
+            <div class='pill'>ID: ${m.id}</div>
+            <button class='btn' onclick='addToCart(${m.id})'>+ Watchlist</button>
+          </div>
+        </div>
+      </div>
+    `;
+  });
+}
+
+renderMovies(movies);
+
+/* ================= SEARCH & FILTER ================= */
+document.getElementById("search").addEventListener("input", filterMovies);
+document.getElementById("genreFilter").addEventListener("change", filterMovies);
+
+function filterMovies(){
+  const q=document.getElementById("search").value.toLowerCase();
+  const g=document.getElementById("genreFilter").value;
+
+  let filtered=movies.filter(m=>m.title.toLowerCase().includes(q));
+  if(g!="all") filtered=filtered.filter(m=>m.genre===g);
+
+  renderMovies(filtered);
+}
+
+/* ================= WATCHLIST CART ================= */
+let cart=[];
+
+function addToCart(id){
+  const movie=movies.find(m=>m.id===id);
+  if(!cart.find(m=>m.id===id)) cart.push(movie);
+  renderCart();
+  toggleCart(true);
+}
+
+function renderCart(){
+  const box=document.getElementById("cartItems");
+  box.innerHTML="";
+
+  if(cart.length===0){
+    box.innerHTML="<p class='empty'>Your watchlist is empty</p>";
+    return;
+  }
+
+  cart.forEach(m=>{
+    box.innerHTML+=`
+      <div class='cart-item'>
+        <strong>${m.title}</strong><br>
+        <small>${m.genre} • ${m.year}</small>
+      </div>
+    `;
+  });
+}
+
+function toggleCart(force){
+  const panel=document.getElementById("cartPanel");
+  panel.classList.toggle("open", force);
+}
+
+/* ================= SURPRISE ME ================= */
+document.getElementById("surprise").addEventListener("click",()=>{
+  const rand=movies[Math.floor(Math.random()*movies.length)];
+  renderMovies([rand]);
+});
+
+/* ================= SCROLL TO TOP ================= */
+function scrollToTop(){window.scrollTo({top:0,behavior:'smooth'});}
+
+</script>
+</body>
+</html>
